@@ -1,0 +1,31 @@
+{
+  "name": "langchain-rag",
+  "version": "1.0.0",
+  "description": "Minimal production-ready RAG chatbot using LangChain + TypeScript",
+  "main": "dist/main.js",
+  "engines": {
+    "node": ">=18.10.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/main.js",
+    "dev": "ts-node src/main.ts",
+    "ingest": "ts-node src/ingest.ts",
+    "chat": "ts-node src/main.ts"
+  },
+  "dependencies": {
+    "langchain": "^0.3.0",
+    "@langchain/core": "^0.3.58",
+    "@langchain/openai": "^0.3.0",
+    "@langchain/community": "^0.3.0",
+    "hnswlib-node": "^3.0.0",
+    "pdf-parse": "^1.1.1",
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.5",
+    "ts-node": "^10.9.2",
+    "@types/node": "^18.0.0",
+    "@types/pdf-parse": "^1.1.4"
+  }
+}

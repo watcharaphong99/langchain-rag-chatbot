@@ -1,0 +1,65 @@
+You are a senior AI engineer and software architect.
+
+Your task is to build a minimal but production-ready LangChain project template for learning and reuse.
+
+## Goal
+
+Create a basic RAG chatbot system using LangChain that can answer questions from a local text or PDF file.
+
+## Requirements
+
+* Language: TypeScript
+* Libraries: langchain, openai (or compatible LLM), faiss (or any vector store)
+* Keep the structure clean and modular for future scaling
+
+## Functional Scope
+
+1. Load documents (txt or pdf)
+2. Split documents into chunks
+3. Convert chunks into embeddings
+4. Store embeddings in vector database
+5. Implement retrieval (similarity search)
+6. Pass retrieved context into LLM
+7. Return final answer
+
+## Output Format (IMPORTANT)
+
+You must structure your answer in this exact format:
+
+### 1. Project Structure
+
+* Show folder and file layout
+
+### 2. Step-by-step Implementation
+
+* Provide full working code
+* Each step must be explained briefly
+
+### 3. Core Concepts Explained
+
+* Explain:
+
+  * What is RAG
+  * What is embedding
+  * What is vector search
+  * How LangChain connects everything
+
+### 4. How to Run
+
+* Provide exact commands to install and run
+
+### 5. How to Extend This Project
+
+* Suggest at least 5 real-world improvements
+  (e.g., add memory, API, UI, multi-file support)
+
+## Constraints
+
+* Keep code simple but not toy-level
+* Avoid unnecessary abstraction
+* Focus on clarity and real usability
+
+## Extra
+
+* Add comments in code explaining important parts
+* Highlight where this template can be reused in real projects

@@ -1,0 +1,82 @@
+LangChain Developer Guide
+=========================
+
+## What is LangChain?
+
+LangChain is an open-source framework for building applications powered by large language models (LLMs).
+It provides abstractions for chaining together prompts, models, memory, tools, and data sources.
+LangChain supports both Python and TypeScript/JavaScript.
+
+## Core Components
+
+### Document Loaders
+Document Loaders are responsible for loading data from external sources into LangChain's Document format.
+Supported sources include: plain text files, PDFs, web pages, Notion, Google Drive, SQL databases, and more.
+Each Document contains a `pageContent` string and a `metadata` object.
+
+### Text Splitters
+Text splitters divide long documents into smaller chunks so they fit within an LLM's context window.
+The RecursiveCharacterTextSplitter tries to split on natural boundaries like paragraphs, sentences, then words.
+Chunk size and chunk overlap are the two key parameters to tune for your use case.
+
+### Embeddings
+Embeddings convert text into high-dimensional numerical vectors (e.g., 1536 dimensions for OpenAI models).
+Semantically similar texts produce vectors that are close together in this vector space.
+Common embedding providers: OpenAI (text-embedding-3-small, text-embedding-3-large), Cohere, HuggingFace.
+
+### Vector Stores
+A vector store persists embeddings and allows similarity search against them.
+Given a query vector, it returns the top-k most similar stored vectors (and their source documents).
+Popular vector stores: FAISS (local), Pinecone (cloud), Chroma (local/cloud), Weaviate, Qdrant.
+
+### Retrievers
+A Retriever is an interface that accepts a string query and returns a list of relevant Documents.
+The most common retriever wraps a vector store and performs similarity search.
+Advanced retrievers include: MMR (Maximum Marginal Relevance), BM25, multi-query, and self-query.
+
+### Chains
+Chains combine multiple components into a single callable pipeline.
+LangChain Expression Language (LCEL) lets you compose chains using the pipe `|` operator.
+Example: retriever | prompt | llm | output_parser
+
+### Prompts
+ChatPromptTemplate lets you define reusable prompt templates with variable slots.
+Variables are filled at runtime using a dictionary of values.
+
+## What is RAG?
+
+RAG stands for Retrieval-Augmented Generation.
+It is a technique that enhances an LLM's answers by first retrieving relevant documents from a knowledge base,
+then passing those documents as context to the LLM along with the user's question.
+
+RAG solves several problems:
+- LLMs have a training cutoff and don't know recent information
+- LLMs can hallucinate (make up facts) without grounding context
+- You can't fit an entire knowledge base into a single prompt
+- Private or proprietary data is not in the LLM's training set
+
+The RAG pipeline has two phases:
+1. Indexing (offline): Load → Split → Embed → Store
+2. Querying (online): Embed query → Search → Retrieve → Prompt → LLM → Answer
+
+## FAISS
+
+FAISS (Facebook AI Similarity Search) is a library for efficient similarity search over dense vectors.
+It stores vectors in memory (or on disk) and supports exact and approximate nearest-neighbor search.
+faiss-node is the Node.js binding for the FAISS library.
+For production use cases with millions of vectors, consider a managed service like Pinecone.
+
+## OpenAI Models
+
+GPT-4o and GPT-4o-mini are OpenAI's latest chat models.
+text-embedding-3-small produces 1536-dimensional vectors and is fast and affordable.
+text-embedding-3-large produces 3072-dimensional vectors with higher accuracy.
+
+## Environment Variables
+
+OPENAI_API_KEY: Your OpenAI API key (required)
+OPENAI_MODEL: The chat model to use (e.g., gpt-4o-mini)
+OPENAI_EMBEDDING_MODEL: The embedding model to use
+DOCS_DIR: Path to the folder containing source documents
+VECTOR_STORE_DIR: Path where the FAISS index is saved
+TOP_K: Number of chunks to retrieve per query (default: 4)
